@@ -186,6 +186,19 @@ describe('validator.js - completeRuleSetting (TC-303)', () => {
     const errors = validateNode(node, 0);
     assertTrue(errors.some((e) => e.path.includes('completeRule')));
   });
+
+  it('TC-306 rejectRule 為 0 或 1 應驗證成功，舊版 JSON 可省略', () => {
+    [{ completeRule: 0, rejectRule: 0 }, { completeRule: 0, rejectRule: 1 }, { completeRule: 0 }].forEach((completeRuleSetting) => {
+      assertEqual(validateNode(buildMinimalNode({ completeRuleSetting }), 0).length, 0);
+    });
+  });
+
+  it('TC-307 rejectRule 為 2、null 或字串應顯示驗證錯誤', () => {
+    [2, null, '1'].forEach((rejectRule) => {
+      const errors = validateNode(buildMinimalNode({ completeRuleSetting: { completeRule: 0, rejectRule } }), 0);
+      assertTrue(errors.some((e) => e.path.endsWith('.rejectRule')));
+    });
+  });
 });
 
 describe('validator.js - decisionSetting (TC-401 ~ TC-403)', () => {

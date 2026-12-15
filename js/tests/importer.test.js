@@ -40,6 +40,14 @@ describe('importer.js - hydrateImportedNode', () => {
     assertDeepEqual(hydrated.formSignActionSetting, { inherit: true, formSignActionCode: null });
   });
 
+  it('舊版 JSON 缺少 rejectRule 應補 0，已設定時應保留', () => {
+    const approverSetting = { userTypes: ['Applicant'], field: null };
+    const legacy = hydrateImportedNode({ code: 'a', approverSetting, completeRuleSetting: { completeRule: 0 } });
+    assertDeepEqual(legacy.completeRuleSetting, { completeRule: 0, rejectRule: 0 });
+    const current = hydrateImportedNode({ code: 'b', approverSetting, completeRuleSetting: { completeRule: 0, rejectRule: 1 } });
+    assertDeepEqual(current.completeRuleSetting, { completeRule: 0, rejectRule: 1 });
+  });
+
   it('匯入時應保留已設定的 siteTag 與送單按鈕設定', () => {
     const raw = {
       code: 'existing',

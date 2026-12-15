@@ -40,12 +40,14 @@
 |---|---|
 | `code` | 站點代碼（必填，且不可與其他站點重複） |
 | `note` | 給簽核者的話（可為 `null`） |
+| `siteTag` | 站點標籤（最多 30 字元，可為 `null`） |
 | `approverSetting` | 審核者設定 |
 | `completeRuleSetting` | 送單完成規則 |
 | `decisionSetting` | 簽核動作與權限設定 |
 | `skipSetting` | 相同簽核者跳關設定 |
 | `noSignerSkipSetting` | 找不到簽核者時的跳關設定 |
 | `fieldPermissionSettings` | 欄位權限設定列表（可為空陣列） |
+| `formSignActionSetting` | 送單按鈕名稱設定（`inherit`、`formSignActionCode`） |
 
 ### 審核者設定（`approverSetting`）
 
@@ -70,6 +72,7 @@
 ### 完成規則（`completeRuleSetting`）
 
 - `completeRule`：`0` 任一決（其中一人同意即通過）／`1` 全員決（需全員同意）。
+- `rejectRule`：完成規則為任一決時的否決規則，`0` 全員否決才否決當站／`1` 任一人否決即否決當站。全員決時固定輸出 `0`。
 
 ### 簽核動作與權限（`decisionSetting.defaultDecisionSetting`）
 
@@ -102,6 +105,7 @@
     {
       "code": "nodeCode",
       "note": null,
+      "siteTag": null,
       "approverSetting": {
         "userTypes": ["Applicant"],
         "custom": null,
@@ -120,10 +124,11 @@
           "counterBranchSetting": { "counterBranchType": 0, "custom": null }
         }
       },
-      "completeRuleSetting": { "completeRule": 0 },
+      "completeRuleSetting": { "completeRule": 0, "rejectRule": 0 },
       "noSignerSkipSetting": { "inherit": true, "allowedSkip": false },
       "skipSetting": { "inherit": true, "allowedSkip": true },
-      "fieldPermissionSettings": []
+      "fieldPermissionSettings": [],
+      "formSignActionSetting": { "inherit": true, "formSignActionCode": null }
     }
   ]
 }

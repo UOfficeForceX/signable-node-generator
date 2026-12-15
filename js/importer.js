@@ -77,6 +77,9 @@ function hydrateImportedNode(rawNode) {
   if (!Object.prototype.hasOwnProperty.call(node, 'formSignActionSetting')) {
     node.formSignActionSetting = { inherit: true, formSignActionCode: null };
   }
+  if (node.completeRuleSetting && !Object.prototype.hasOwnProperty.call(node.completeRuleSetting, 'rejectRule')) {
+    node.completeRuleSetting.rejectRule = 0;
+  }
   const hasDeptSignType = !!(node.approverSetting && node.approverSetting.field && node.approverSetting.field.signType != null);
   node._ui = { approverFieldKind: hasDeptSignType ? 'dept' : 'person' };
   return node;

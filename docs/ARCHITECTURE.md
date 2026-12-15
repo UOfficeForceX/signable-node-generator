@@ -104,7 +104,8 @@ function createDefaultNode() {
       plugin: null
     },
     completeRuleSetting: {
-      completeRule: 0
+      completeRule: 0,
+      rejectRule: 0
     },
     decisionSetting: {
       defaultDecisionSetting: {

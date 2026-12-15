@@ -43,6 +43,10 @@
 | TC-301 | completeRule = 0 | 顯示任一決，JSON 輸出 0 |
 | TC-302 | completeRule = 1 | 顯示全員決，JSON 輸出 1 |
 | TC-303 | 匯入 completeRule = 2 | 匯入驗證失敗 |
+| TC-304 | 任一決並選擇否決規則 | JSON 輸出所選 rejectRule，預設 0 |
+| TC-305 | 切換為全員決 | 隱藏否決規則，rejectRule 輸出 0 |
+| TC-306 | 匯入未含 rejectRule 的舊版 JSON | 匯入成功並補上 0 |
+| TC-307 | 匯入 rejectRule = 2 | 匯入驗證失敗 |
 
 ## 5. 簽核動作與權限
 

@@ -105,7 +105,7 @@
 - `code`: `nodeCode`
 - `note`: `null`
 - 簽核者：`Applicant`
-- 完成規則：任一決 `0`
+- 完成規則：任一決 `0`，否決規則：全員否決 `0`
 - 其他動作與跳關設定採預設值
 - `fieldPermissionSettings`: `[]`
 

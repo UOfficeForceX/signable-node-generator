@@ -70,8 +70,15 @@ function validateNode(node, index) {
 
   if (!node.completeRuleSetting || typeof node.completeRuleSetting !== 'object') {
     errors.push({ path: `${prefix}.completeRuleSetting`, message: `${label} / 完成規則：completeRuleSetting 為必填。` });
-  } else if (![0, 1].includes(node.completeRuleSetting.completeRule)) {
-    errors.push({ path: `${prefix}.completeRuleSetting.completeRule`, message: `${label} / 完成規則：completeRule 必須為 0 或 1。` });
+  } else {
+    const { completeRule, rejectRule } = node.completeRuleSetting;
+    if (![0, 1].includes(completeRule)) {
+      errors.push({ path: `${prefix}.completeRuleSetting.completeRule`, message: `${label} / 完成規則：completeRule 必須為 0 或 1。` });
+    }
+    // 舊版 JSON 沒有 rejectRule，允許省略，匯入時補上預設值 0
+    if (rejectRule !== undefined && ![0, 1].includes(rejectRule)) {
+      errors.push({ path: `${prefix}.completeRuleSetting.rejectRule`, message: `${label} / 完成規則：rejectRule 必須為 0 或 1。` });
+    }
   }
 
   if (!node.decisionSetting || typeof node.decisionSetting !== 'object') {

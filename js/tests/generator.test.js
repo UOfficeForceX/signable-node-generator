@@ -20,6 +20,20 @@ describe('generator.js - JSON 產生', () => {
     assertDeepEqual(outputNode.formSignActionSetting, { inherit: false, formSignActionCode: 'submitFinance' });
   });
 
+  it('TC-304 任一決時應輸出所選的 rejectRule，預設為 0', () => {
+    initState();
+    const node = getSelectedNode();
+    assertDeepEqual(generateOutputJson().signableNodes[0].completeRuleSetting, { completeRule: 0, rejectRule: 0 });
+    node.completeRuleSetting.rejectRule = 1;
+    assertDeepEqual(generateOutputJson().signableNodes[0].completeRuleSetting, { completeRule: 0, rejectRule: 1 });
+  });
+
+  it('TC-305 全員決時 rejectRule 應固定輸出 0', () => {
+    initState();
+    getSelectedNode().completeRuleSetting = { completeRule: 1, rejectRule: 1 };
+    assertDeepEqual(generateOutputJson().signableNodes[0].completeRuleSetting, { completeRule: 1, rejectRule: 0 });
+  });
+
   it('TC-505 cleanNodeForExport 不應輸出 viewPermissionSetting.required（即使誤植也要移除）', () => {
     initState();
     const node = getSelectedNode();

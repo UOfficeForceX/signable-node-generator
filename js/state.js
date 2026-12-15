@@ -68,7 +68,7 @@ function createDefaultNode() {
       field: null,
       plugin: null
     },
-    completeRuleSetting: { completeRule: 0 },
+    completeRuleSetting: { completeRule: 0, rejectRule: 0 },
     decisionSetting: {
       defaultDecisionSetting: {
         inherit: true,

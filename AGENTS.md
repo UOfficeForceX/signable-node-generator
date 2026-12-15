@@ -93,6 +93,7 @@
 - `itemType` 合法值為 `1` 到 `7`。
 - `viewPermissionSetting` 不得輸出 `required` 屬性。
 - `completeRule` 合法值為 `0` 或 `1`。
+- `rejectRule` 合法值為 `0` 或 `1`；`completeRule = 1`（全員決）時固定輸出 `0`。
 - `additionalBranchType` 與 `counterBranchType` 合法值為 `0`、`1`、`2`。
 - `allowType` 合法值為 `0` 或 `1`。
 
