@@ -225,13 +225,13 @@ function renderCompleteRuleSection(node) {
   const value = node.completeRuleSetting.completeRule;
   const rejectValue = node.completeRuleSetting.rejectRule;
   const rejectHtml = value === 0 ? `
-        <hr>
-        <div class="section-title">否決規則 rejectRule</div>
+        <div class="ms-4" role="radiogroup" aria-label="否決規則">
         ${REJECT_RULE_OPTIONS.map((o) => `
           <div class="form-check">
             <input class="form-check-input" type="radio" name="rejectRule" data-path="completeRuleSetting.rejectRule" data-type="int" value="${o.value}" id="rr_${o.value}" ${rejectValue === o.value ? 'checked' : ''}>
             <label class="form-check-label" for="rr_${o.value}">${o.label}</label>
-          </div>`).join('')}` : '';
+          </div>`).join('')}
+        </div>` : '';
   return `
   <div class="accordion-item">
     <h2 class="accordion-header">
@@ -243,8 +243,7 @@ function renderCompleteRuleSection(node) {
           <div class="form-check">
             <input class="form-check-input" type="radio" name="completeRule" data-path="completeRuleSetting.completeRule" data-type="int" value="${o.value}" id="cr_${o.value}" ${value === o.value ? 'checked' : ''}>
             <label class="form-check-label" for="cr_${o.value}">${o.label}</label>
-          </div>`).join('')}
-        ${rejectHtml}
+          </div>${o.value === 0 ? rejectHtml : ''}`).join('')}
       </div>
     </div>
   </div>`;

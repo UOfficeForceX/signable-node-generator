@@ -37,8 +37,8 @@ const COMPLETE_RULE_OPTIONS = [
 
 // 否決規則：僅在完成規則為「任一決」時有作用
 const REJECT_RULE_OPTIONS = [
-  { value: 0, label: '全員否決（需所有審核人皆否決才否決當站）' },
-  { value: 1, label: '任一否決（其中一人否決即否決當站）' }
+  { value: 0, label: '全員否決才結案' },
+  { value: 1, label: '一人否決就結案' }
 ];
 
 const BRANCH_TYPE_OPTIONS = [
